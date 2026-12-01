@@ -17,18 +17,18 @@
 //     Every entry waits for a 120-bar range at least 100 bps wide, so
 //     the bot sits in cash in dead chop instead of paying fees to go
 //     nowhere.
-//   - Small tranches, the cheap way in. Each buy is $150. A $150 buy
+//   - Small tranches, the cheap way in. Each buy is $200. A $200 buy
 //     moves the pool about 2 bps; a $1,000 buy moves it about 12 bps.
 //     While the price stays in the bottom 40% of the range the bot adds
 //     one tranche per bar, up to 90% of equity, so a leg is ridden in
 //     pieces rather than chased in one lump.
-//   - Take profit fast, per lot. Each lot sells when it is up 55 bps
+//   - Take profit fast, per lot. Each lot sells when it is up 70 bps
 //     from its own fill. A leg that keeps running is re-entered after a
 //     15-bar cooldown, so the profit is banked in many small wins
 //     instead of one big hope.
-//   - One trailing stop for the whole ride. The close falling 40 bps
+//   - One trailing stop for the whole ride. The close falling 50 bps
 //     below the highest close since entry sells everything: mid-ride
-//     pullbacks on this window run 15-30 bps, so 40 bps holds through
+//     pullbacks on this window run 15-30 bps, so 50 bps holds through
 //     them and only a real reversal gets out.
 //   - Drawdown guard. If equity falls 6% below its peak, the bot
 //     flattens everything and sits out for 60 bars. The race allows 25%.
@@ -46,7 +46,7 @@ import { runBars, type BarsState, type Batch, type BuyInput, type Fill, type Ord
 
 const SYMBOL = 'CBBTC';
 // One tranche in micro-USDC (quote_scale 6).
-const TRANCHE_USDC = 150_000_000n;
+const TRANCHE_USDC = 200_000_000n;
 // An order is rejected when its fill would move more than this from the
 // latest close. One-minute moves on the dev window never exceeded 52 bps.
 const MAX_SLIPPAGE_BPS = 200;
@@ -68,8 +68,8 @@ const DIP_WIN = 10; // bars behind the dip return
 const DIP_BPS = 20; // entry (c): 10-bar return at most minus this
 const BOUNCE_WIN = 3; // bars behind the bounce return
 const BOUNCE_BPS = 5; // entry (c): 3-bar return at least this
-const TP_BPS = 55; // per-lot take profit from its own fill price
-const TRAIL_BPS = 40; // close this far below the ride's peak: sell all
+const TP_BPS = 70; // per-lot take profit from its own fill price
+const TRAIL_BPS = 50; // close this far below the ride's peak: sell all
 const DD_GUARD_BPS = 600; // equity this far below its peak: flatten
 const COOLDOWN_BARS = 15; // bars to sit out after any sell
 const DD_COOLDOWN_BARS = 60; // bars to sit out after the drawdown guard
