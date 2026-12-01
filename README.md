@@ -30,9 +30,10 @@ This bot trades the legs instead, in small pieces:
 - **Drawdown guard.** Equity 6% below its peak flattens everything
   and sits out for 60 bars. The race allows 25%.
 
-Local dev-gate grade (kit grader, `--driver process`): net PnL +$9.99
-in the offline simulator (104 trades, max drawdown 0.79%); the kit
-grader numbers go here after the first grade run.
+Local dev-gate grade (kit grader, `--driver process`): net PnL +$5.67,
+54 trades, max drawdown 1.11%, win rate 53.8%, fees $6.24 — the dev
+gate passes (net PnL above $0). v1 graded +$4.79 on 73 trades; v2
+widened the take profit to 70 bps and the trailing stop to 50 bps.
 
 ## Files
 
