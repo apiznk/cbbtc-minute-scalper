@@ -132,6 +132,10 @@ function applyFills(batch: Batch): void {
       if (!sold) continue;
       const gone = new Set(sold);
       bot.lots = bot.lots.filter((l) => !gone.has(l.id));
+      // Clear the ride peak only once the ride is fully out: if this
+      // sell was rejected the lots stay open and the 50 bps trail must
+      // stay anchored at its original peak, not re-anchor lower.
+      if (bot.lots.length === 0) bot.peakClose = 0n;
       for (const id of sold) bot.exiting.delete(id);
     }
   }
@@ -202,7 +206,6 @@ await runBars({
         // The ride turned, or equity fell too far: sell everything, then
         // sit out the cooldown.
         pushSell(orders, bot.lots.filter((l) => !bot.exiting.has(l.id)));
-        bot.peakClose = 0n;
         bot.coolUntil = seq + (ddHit ? DD_COOLDOWN_BARS : COOLDOWN_BARS);
         return orders;
       }
